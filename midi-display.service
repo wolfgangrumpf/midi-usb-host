@@ -1,0 +1,15 @@
+[Unit]
+Description=MIDI Host framebuffer status display (3.5" SPI TFT)
+After=multi-user.target sound.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/midihost/midi_display.py
+Restart=always
+RestartSec=3
+User=root
+# Keep the getty login console from drawing its cursor over our output by
+# pointing this service at the framebuffer only; the script owns the screen.
+
+[Install]
+WantedBy=multi-user.target
